@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sơ Đồ ERD - Hệ Thống Thu Phí Mầm Non</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .container {
+            background-color: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            max-width: 1800px;
+            margin: 0 auto;
+        }
+        
+        .diagram-wrapper {
+            background: white;
+            border-radius: 10px;
+            padding: 2px;
+            overflow-x: auto;
+        }
+        
+        .mermaid {
+            text-align: center;
+            min-height: 400px;
+            transform: scale(0.5);
+            transform-origin: top center;
+        }
+        
+        .mermaid svg {
+            max-width: 100%;
+            height: auto;
+        }
+        
+        .export-buttons {
+            text-align: center;
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+        }
+        
+        .btn-secondary {
+            background: #28a745;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #218838;
+            transform: translateY(-2px);
+        }
+        
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+            padding: 20px;
+            background: #e9ecef;
+            border-radius: 10px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            color: white;
+            font-size: 0.9em;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .header, .footer, .export-buttons, .legend {
+                display: none;
+            }
+            
+            .container {
+                box-shadow: none;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>📊 Sơ Đồ ERD - Hệ Thống Thu Phí Mầm Non</h1>
+        <p>Mô hình cơ sở dữ liệu</p>
+    </div>
+
+    <div class="container">
+        <div class="diagram-wrapper">
+            <div class="mermaid">
+erDiagram
+    TRUONG_HOC ||--o{ LOP_HOC : "có"
+    TRUONG_HOC ||--o{ NGUOI_DUNG : "có"
+    TRUONG_HOC ||--o{ HOC_SINH : "có"
+    TRUONG_HOC ||--o{ LOAI_KHOAN_PHI : "có"
+    TRUONG_HOC ||--o{ CAI_DAT_HE_THONG : "có"
+    
+    NGUOI_DUNG ||--o{ LOP_HOC : "giáo_viên"
+    NGUOI_DUNG ||--o{ HOC_SINH : "phụ_huynh"
+    NGUOI_DUNG ||--o{ THANH_TOAN : "thanh_toán"
+    NGUOI_DUNG ||--o{ THANH_TOAN : "xác_nhận"
+    NGUOI_DUNG ||--o{ DIEM_DANH : "ghi_nhận"
+    NGUOI_DUNG ||--o{ THONG_BAO : "nhận"
+    NGUOI_DUNG ||--o{ THONG_BAO : "gửi"
+    NGUOI_DUNG ||--o| CAI_DAT_THONG_BAO : "cài_đặt"
+    
+    LOP_HOC ||--o{ HOC_SINH : "có"
+    
+    HOC_SINH ||--o{ KHOAN_PHI_HOC_SINH : "có"
+    HOC_SINH ||--o{ DIEM_DANH : "có"
+    
+    LOAI_KHOAN_PHI ||--o{ KHOAN_PHI_HOC_SINH : "áp_dụng"
+    
+    KHOAN_PHI_HOC_SINH ||--o{ THANH_TOAN : "có"
+    
+    TRUONG_HOC {
+        INT ma_truong PK
+        VARCHAR ten_truong
+        VARCHAR ma_code
+        TEXT dia_chi
+        VARCHAR so_dien_thoai
+        VARCHAR email
+        VARCHAR ten_hieu_truong
+        TEXT mo_ta
+        BOOLEAN trang_thai_hoat_dong
+        TIMESTAMP ngay_tao
+        TIMESTAMP ngay_cap_nhat
+    }
+    
+    NGUOI_DUNG {
+        INT ma_nguoi_dung PK
+        INT ma_truong FK
+        VARCHAR ten_dang_nhap
+        VARCHAR mat_khau
+        VARCHAR email
+        VARCHAR ho_va_ten
+        VARCHAR so_dien_thoai
+        TEXT dia_chi
+        VARCHAR anh_dai_dien
+        ENUM vai_tro
+        ENUM trang_thai
+        TIMESTAMP dang_nhap_lan_cuoi
+        TIMESTAMP ngay_tao
+        TIMESTAMP ngay_cap_nhat
+    }
+    
+    LOP_HOC {
+        INT ma_lop PK
+        INT ma_truong FK
+        VARCHAR ten_lop
+        VARCHAR ma_code
+        VARCHAR cap_do
+        INT ma_giao_vien FK
+        INT si_so
+        BOOLEAN trang_thai_hoat_dong
+        TIMESTAMP ngay_tao
+        TIMESTAMP ngay_cap_nhat
+    }
+    
+    HOC_SINH {
+        INT ma_hoc_sinh PK
+        INT ma_truong FK
+        INT ma_lop FK
+        INT ma_phu_huynh FK
+        VARCHAR ho_va_ten
+        DATE ngay_sinh
+        ENUM gioi_tinh
+        VARCHAR ma_cccd
+        VARCHAR ma_code
+        ENUM trang_thai
+        DATE ngay_nhap_hoc
+        TEXT ghi_chu
+        TIMESTAMP ngay_tao
+        TIMESTAMP ngay_cap_nhat
+    }
+    
+    LOAI_KHOAN_PHI {
+        INT ma_loai_phi PK
+        INT ma_truong FK
+        VARCHAR ten_khoan_phi
+        TEXT mo_ta
+        DECIMAL so_tien
+        DATE ngay_bat_dau
+        BOOLEAN trang_thai_hoat_dong
+        BOOLEAN bat_buoc
+        TIMESTAMP ngay_tao
+        TIMESTAMP ngay_cap_nhat
+    }
+    
+    KHOAN_PHI_HOC_SINH {
+        INT ma_khoan_phi_hs PK
+        INT ma_hoc_sinh FK
+        INT ma_loai_phi FK
+        INT thang
+        INT nam
+        DECIMAL so_tien
+        DATE han_thanh_toan
+        ENUM trang_thai
+        TEXT ghi_chu
+        TIMESTAMP ngay_tao
+        TIMESTAMP ngay_cap_nhat
+    }
+    
+    THANH_TOAN {
+        INT ma_thanh_toan PK
+        VARCHAR ma_giao_dich
+        INT ma_khoan_phi_hs FK
+        INT ma_phu_huynh FK
+        DECIMAL so_tien
+        ENUM phuong_thuc_tt
+        TIMESTAMP ngay_thanh_toan
+        VARCHAR so_tham_chieu
+        TEXT ghi_chu
+        ENUM trang_thai
+        INT nguoi_xac_nhan FK
+        TIMESTAMP thoi_gian_xac_nhan
+        TIMESTAMP ngay_tao
+        TIMESTAMP ngay_cap_nhat
+    }
+    
+    DIEM_DANH {
+        INT ma_diem_danh PK
+        INT ma_hoc_sinh FK
+        DATE ngay_diem_danh
+        ENUM trang_thai
+        TEXT ghi_chu
+        INT nguoi_ghi_nhan FK
+        TIMESTAMP ngay_tao
+        TIMESTAMP ngay_cap_nhat
+    }
+    
+    THONG_BAO {
+        INT ma_thong_bao PK
+        INT nguoi_nhan FK
+        INT nguoi_gui FK
+        VARCHAR tieu_de
+        TEXT noi_dung
+        ENUM loai_thong_bao
+        BOOLEAN da_doc
+        TIMESTAMP thoi_gian_doc
+        TIMESTAMP ngay_tao
+    }
+    
+    CAI_DAT_THONG_BAO {
+        INT ma_cai_dat PK
+        INT ma_nguoi_dung FK
+        BOOLEAN nhac_hoc_phi
+        BOOLEAN xac_nhan_thanh_toan
+        BOOLEAN thong_bao_truong
+        ENUM phuong_thuc_thong_bao
+        TIMESTAMP ngay_cap_nhat
+    }
+    
+    CAI_DAT_HE_THONG {
+        INT ma_cai_dat PK
+        INT ma_truong FK
+        VARCHAR khoa_cai_dat
+        TEXT gia_tri
+        TEXT mo_ta
+        TIMESTAMP ngay_tao
+        TIMESTAMP ngay_cap_nhat
+    }
+            </div>
+        </div>
+        
+        <div class="export-buttons">
+            <button class="btn btn-primary" onclick="exportAsPNG()">📥 Tải xuống PNG</button>
+            <button class="btn btn-secondary" onclick="printDiagram()">🖨️ In sơ đồ</button>
+        </div>
+        
+        <div class="legend">
+            <div class="legend-item">
+                <div style="width: 30px; height: 30px; border-radius: 5px; border: 2px solid #333; background: #9DCFFF;"></div>
+                <span><strong>Entity (Thực thể)</strong></span>
+            </div>
+            <div class="legend-item">
+                <div style="width: 30px; height: 30px; border-radius: 50%; border: 2px solid #333; background: #C8B6E2;"></div>
+                <span><strong>Relationship (Mối quan hệ)</strong></span>
+            </div>
+            <div class="legend-item">
+                <span><strong>||--o{</strong> : One to Many (1:n)</span>
+            </div>
+            <div class="legend-item">
+                <span><strong>||--o|</strong> : One to One (1:1)</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>© 2026 - Hệ Thống Thu Phí Mầm Non</p>
+        <p style="margin-top: 5px; font-size: 0.8em;">Tổng cộng: 11 bảng | 18 mối quan hệ</p>
+    </div>
+    
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'default',
+            themeVariables: {
+                primaryColor: '#9DCFFF',
+                primaryTextColor: '#000',
+                primaryBorderColor: '#4A90E2',
+                lineColor: '#4A90E2',
+                secondaryColor: '#C8B6E2',
+                tertiaryColor: '#FFE5B4',
+                fontSize: '7px',
+                fontFamily: 'Arial, sans-serif'
+            },
+            er: {
+                fontSize: 7,
+                useMaxWidth: false,
+                layoutDirection: 'TB',
+                diagramPadding: 0,
+                nodeSpacing: 5,
+                rankSpacing: 8,
+                entityPadding: 1,
+                minEntityWidth: 90,
+                minEntityHeight: 20
+            }
+        });
+        
+        // Hàm xuất PNG
+        window.exportAsPNG = function() {
+            const svg = document.querySelector('.mermaid svg');
+            if (!svg) {
+                alert('Chưa tải xong sơ đồ! Vui lòng kiểm tra kết nối internet.');
+                return;
+            }
+            
+            const svgData = new XMLSerializer().serializeToString(svg);
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            const img = new Image();
+            
+            img.onload = function() {
+                canvas.width = img.width;
+                canvas.height = img.height;
+                ctx.fillStyle = 'white';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.drawImage(img, 0, 0);
+                
+                const link = document.createElement('a');
+                link.download = 'ERD_He_Thong_Thu_Phi.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            };
+            
+            img.src = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svgData)));
+        };
+        
+        // Hàm in
+        window.printDiagram = function() {
+            window.print();
+        };
+    </script>
+    
+    <!-- Fallback script nếu CDN chính không load được -->
+    <script>
+        setTimeout(function() {
+            const mermaidDiv = document.querySelector('.mermaid');
+            if (mermaidDiv && !mermaidDiv.querySelector('svg')) {
+                mermaidDiv.innerHTML = '<div style="padding: 40px; text-align: center; color: red;">' +
+                    '<h3>⚠️ Không thể tải thư viện Mermaid</h3>' +
+                    '<p>Vui lòng kiểm tra kết nối internet hoặc thử:</p>' +
+                    '<ul style="list-style: none; padding: 0;">' +
+                    '<li>1. Refresh trang (Ctrl + F5)</li>' +
+                    '<li>2. Kiểm tra firewall/antivirus</li>' +
+                    '<li>3. Thử trình duyệt khác (Chrome, Firefox)</li>' +
+                    '<li>4. Sử dụng PowerDesigner để tạo ERD</li>' +
+                    '</ul>' +
+                    '</div>';
+            }
+        }, 5000);
+    </script>
+</body>
+</html>

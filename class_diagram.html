@@ -1,0 +1,492 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Class Diagram - Hệ thống Thu phí Mầm non</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:#ffffff; font-family:'Segoe UI',sans-serif; overflow:auto; }
+.title { text-align:center; padding:24px 0 8px; color:#0f172a; font-size:22px; font-weight:900; letter-spacing:.5px; }
+.title span { color:#38bdf8; }
+.export-btn { position:fixed; top:18px; right:18px; z-index:999; background:#38bdf8; color:#0f172a; border:none; border-radius:8px; padding:9px 18px; font-size:13px; font-weight:700; cursor:pointer; box-shadow:0 4px 14px rgba(56,189,248,.4); }
+.export-btn:hover { background:#7dd3fc; }
+.export-btn:disabled { background:#334155; color:#64748b; cursor:not-allowed; }
+.subtitle { text-align:center; color:#64748b; font-size:12px; margin-bottom:10px; }
+.canvas { position:relative; width:2400px; height:1600px; margin:0 auto 60px; }
+
+/* Class box */
+.cls { position:absolute; border-radius:10px; overflow:hidden; box-shadow:0 4px 24px rgba(0,0,0,.5); width:200px; font-size:11px; }
+.cls-head { padding:8px 12px; font-weight:800; font-size:12.5px; display:flex; align-items:center; gap:6px; }
+.cls-sec { padding:4px 12px; border-top:1px solid rgba(255,255,255,.07); }
+.r { padding:1.5px 0; color:#cbd5e1; line-height:1.6; }
+.v { color:#64748b; margin-right:3px; }
+.m { color:#7dd3fc; }
+.pk { color:#fbbf24; }
+.fk { color:#86efac; }
+
+/* Colors */
+.c-blue   { background:#0c1f3d; border:1.5px solid #1e40af; }
+.c-blue   .cls-head { background:#1e3a8a; color:#93c5fd; }
+.c-green  { background:#041f0f; border:1.5px solid #166534; }
+.c-green  .cls-head { background:#14532d; color:#86efac; }
+.c-purple { background:#160f3b; border:1.5px solid #4c1d95; }
+.c-purple .cls-head { background:#3730a3; color:#c4b5fd; }
+.c-orange { background:#1a0800; border:1.5px solid #7c2d12; }
+.c-orange .cls-head { background:#9a3412; color:#fdba74; }
+.c-yellow { background:#1a1000; border:1.5px solid #78350f; }
+.c-yellow .cls-head { background:#92400e; color:#fde68a; }
+.c-red    { background:#1a0404; border:1.5px solid #7f1d1d; }
+.c-red    .cls-head { background:#991b1b; color:#fca5a5; }
+.c-cyan   { background:#021a19; border:1.5px solid #134e4a; }
+.c-cyan   .cls-head { background:#115e59; color:#99f6e4; }
+.c-pink   { background:#180810; border:1.5px solid #831843; }
+.c-pink   .cls-head { background:#9d174d; color:#fbcfe8; }
+.c-slate  { background:#0f172a; border:1.5px solid #334155; }
+.c-slate  .cls-head { background:#1e293b; color:#94a3b8; }
+.c-indigo { background:#0e1130; border:1.5px solid #3730a3; }
+.c-indigo .cls-head { background:#312e81; color:#a5b4fc; }
+.c-teal   { background:#021a14; border:1.5px solid #0f766e; }
+.c-teal   .cls-head { background:#0d9488; color:#ccfbf1; }
+.c-rose   { background:#1a0510; border:1.5px solid #9f1239; }
+.c-rose   .cls-head { background:#be123c; color:#fecdd3; }
+
+svg.ar { position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; }
+
+.legend { position:fixed; bottom:18px; right:18px; background:rgba(255,255,255,.96); border:1px solid rgba(0,0,0,.12); border-radius:12px; padding:14px 18px; font-size:11px; color:#334155; z-index:99; }
+.lr { display:flex; align-items:center; gap:8px; margin-bottom:6px; }
+.ll { width:28px; height:2px; }
+</style>
+</head>
+<body>
+<div class="title">Class Diagram — <span>Hệ thống Quản lý Thu phí Mầm non</span></div>
+<button class="export-btn" id="exportBtn" onclick="exportPNG()">📷 Xuất ảnh PNG</button>
+<div class="subtitle">11 bảng · Multi-tenant · 4 vai trò người dùng</div>
+<div class="canvas" id="cv">
+<svg class="ar" id="ar">
+<defs>
+  <marker id="mb"  markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0,9 3.5,0 7" fill="#38bdf8"/></marker>
+  <marker id="mg"  markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0,9 3.5,0 7" fill="#4ade80"/></marker>
+  <marker id="mp"  markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0,9 3.5,0 7" fill="#f472b6"/></marker>
+  <marker id="mr"  markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0,9 3.5,0 7" fill="#f87171"/></marker>
+  <marker id="mpu" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0,9 3.5,0 7" fill="#a78bfa"/></marker>
+  <marker id="my"  markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0,9 3.5,0 7" fill="#fbbf24"/></marker>
+  <marker id="mc"  markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0,9 3.5,0 7" fill="#2dd4bf"/></marker>
+  <marker id="msl" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0,9 3.5,0 7" fill="#94a3b8"/></marker>
+</defs>
+</svg>
+
+<!-- ROW 1: Schools (col1), Classes (col2), FeeType (col3), SystemSettings (col4) -->
+<div class="cls c-blue" id="School" style="left:60px;top:60px">
+  <div class="cls-head">🏫 truong_hoc</div>
+  <div class="cls-sec">
+    <div class="r"><span class="v pk">PK</span>id : int</div>
+    <div class="r"><span class="v">+</span>ten : varchar(255) NN</div>
+    <div class="r"><span class="v">+</span>ma_truong : varchar(50) NN</div>
+    <div class="r"><span class="v">+</span>dia_chi : text</div>
+    <div class="r"><span class="v">+</span>so_dien_thoai : varchar(20)</div>
+    <div class="r"><span class="v">+</span>email : varchar(255)</div>
+    <div class="r"><span class="v">+</span>ten_hieu_truong : varchar(255)</div>
+    <div class="r"><span class="v">+</span>mo_ta : text</div>
+    <div class="r"><span class="v">+</span>hoat_dong : boolean</div>
+    <div class="r"><span class="v">+</span>ngay_tao : timestamp</div>
+    <div class="r"><span class="v">+</span>ngay_cap_nhat : timestamp</div>
+  </div>
+  <div class="cls-sec">
+    <div class="r m">+ layDanhSachLop()</div>
+    <div class="r m">+ layDanhSachHocSinh()</div>
+    <div class="r m">+ layLoaiKhoanPhi()</div>
+  </div>
+</div>
+
+<div class="cls c-green" id="Class" style="left:340px;top:60px">
+  <div class="cls-head">📚 lop_hoc</div>
+  <div class="cls-sec">
+    <div class="r"><span class="v pk">PK</span>id : int</div>
+    <div class="r"><span class="v fk">FK</span>ma_truong : int NN</div>
+    <div class="r"><span class="v">+</span>ten_lop : varchar(100) NN</div>
+    <div class="r"><span class="v">+</span>ma_lop : varchar(50) NN</div>
+    <div class="r"><span class="v">+</span>cap_do : varchar(50)</div>
+    <div class="r"><span class="v fk">FK</span>ma_giao_vien : int</div>
+    <div class="r"><span class="v">+</span>si_so_toi_da : int</div>
+    <div class="r"><span class="v">+</span>hoat_dong : boolean</div>
+    <div class="r"><span class="v">+</span>ngay_tao : timestamp</div>
+    <div class="r"><span class="v">+</span>ngay_cap_nhat : timestamp</div>
+  </div>
+  <div class="cls-sec">
+    <div class="r m">+ layHocSinh()</div>
+    <div class="r m">+ layGiaoVien()</div>
+  </div>
+</div>
+
+<div class="cls c-yellow" id="FeeType" style="left:620px;top:60px">
+  <div class="cls-head">💰 loai_khoan_phi</div>
+  <div class="cls-sec">
+    <div class="r"><span class="v pk">PK</span>id : int</div>
+    <div class="r"><span class="v fk">FK</span>ma_truong : int NN</div>
+    <div class="r"><span class="v">+</span>ten_khoan_phi : varchar(100) NN</div>
+    <div class="r"><span class="v">+</span>mo_ta : text</div>
+    <div class="r"><span class="v">+</span>so_tien : decimal(12,2) NN</div>
+    <div class="r"><span class="v">+</span>ngay_bat_dau : date</div>
+    <div class="r"><span class="v">+</span>hoat_dong : boolean</div>
+    <div class="r"><span class="v">+</span>ngay_tao : timestamp</div>
+    <div class="r"><span class="v">+</span>ngay_cap_nhat : timestamp</div>
+  </div>
+  <div class="cls-sec">
+    <div class="r m">+ tinhSoTien()</div>
+    <div class="r m">+ kiemTraHoatDong()</div>
+  </div>
+</div>
+
+<div class="cls c-slate" id="SystemSettings" style="left:900px;top:60px">
+  <div class="cls-head">⚙️ cai_dat_he_thong</div>
+  <div class="cls-sec">
+    <div class="r"><span class="v pk">PK</span>id : int</div>
+    <div class="r"><span class="v fk">FK</span>ma_truong : int</div>
+    <div class="r"><span class="v">+</span>khoa_cai_dat : varchar(100) NN</div>
+    <div class="r"><span class="v">+</span>gia_tri : text NN</div>
+    <div class="r"><span class="v">+</span>mo_ta : text</div>
+    <div class="r"><span class="v">+</span>ngay_tao : timestamp</div>
+    <div class="r"><span class="v">+</span>ngay_cap_nhat : timestamp</div>
+  </div>
+  <div class="cls-sec">
+    <div class="r m">+ layGiaTri()</div>
+    <div class="r m">+ capNhatGiaTri()</div>
+  </div>
+</div>
+
+<!-- ROW 2: User (col1), Student (col2), StudentFee (col3), NotifSettings (col4) -->
+<div class="cls c-purple" id="User" style="left:60px;top:60px">
+  <div class="cls-head">👤 nguoi_dung</div>
+  <div class="cls-sec">
+    <div class="r"><span class="v pk">PK</span>id : int</div>
+    <div class="r"><span class="v fk">FK</span>ma_truong : int</div>
+    <div class="r"><span class="v">+</span>ten_dang_nhap : varchar(100) NN</div>
+    <div class="r"><span class="v">-</span>mat_khau : varchar(255) NN</div>
+    <div class="r"><span class="v">+</span>email : varchar(255) NN</div>
+    <div class="r"><span class="v">+</span>ho_ten : varchar(255) NN</div>
+    <div class="r"><span class="v">+</span>so_dien_thoai : varchar(20)</div>
+    <div class="r"><span class="v">+</span>dia_chi : text</div>
+    <div class="r"><span class="v">+</span>anh_dai_dien : varchar(255)</div>
+    <div class="r"><span class="v">+</span>vai_tro : trang_thai_nguoi_dung NN</div>
+    <div class="r"><span class="v">+</span>trang_thai : trang_thai_tai_khoan</div>
+    <div class="r"><span class="v">+</span>lan_dang_nhap_cuoi : timestamp</div>
+    <div class="r"><span class="v">+</span>ngay_tao : timestamp</div>
+    <div class="r"><span class="v">+</span>ngay_cap_nhat : timestamp</div>
+  </div>
+  <div class="cls-sec">
+    <div class="r m">+ xacThuc()</div>
+    <div class="r m">+ layDanhSachCon()</div>
+    <div class="r m">+ kiemTraVaiTro()</div>
+  </div>
+</div>
+
+<div class="cls c-orange" id="Student" style="left:340px;top:60px">
+  <div class="cls-head">🧒 hoc_sinh</div>
+  <div class="cls-sec">
+    <div class="r"><span class="v pk">PK</span>id : int</div>
+    <div class="r"><span class="v fk">FK</span>ma_truong : int NN</div>
+    <div class="r"><span class="v fk">FK</span>ma_lop : int NN</div>
+    <div class="r"><span class="v fk">FK</span>ma_phu_huynh : int NN</div>
+    <div class="r"><span class="v">+</span>ho_ten : varchar(255) NN</div>
+    <div class="r"><span class="v">+</span>ngay_sinh : date</div>
+    <div class="r"><span class="v">+</span>gioi_tinh : gioi_tinh_hoc_sinh</div>
+    <div class="r"><span class="v">+</span>ma_cccd : varchar(20)</div>
+    <div class="r"><span class="v">+</span>ma_hoc_sinh : varchar(50) NN</div>
+    <div class="r"><span class="v">+</span>trang_thai : trang_thai_hoc_sinh</div>
+    <div class="r"><span class="v">+</span>ngay_nhap_hoc : date</div>
+    <div class="r"><span class="v">+</span>ghi_chu : text</div>
+    <div class="r"><span class="v">+</span>ngay_tao : timestamp</div>
+    <div class="r"><span class="v">+</span>ngay_cap_nhat : timestamp</div>
+  </div>
+  <div class="cls-sec">
+    <div class="r m">+ layKhoanPhi()</div>
+    <div class="r m">+ layTongCongNo()</div>
+    <div class="r m">+ layDiemDanh()</div>
+  </div>
+</div>
+
+<div class="cls c-red" id="StudentFee" style="left:620px;top:60px">
+  <div class="cls-head">📋 khoan_phi_hoc_sinh</div>
+  <div class="cls-sec">
+    <div class="r"><span class="v pk">PK</span>id : int</div>
+    <div class="r"><span class="v fk">FK</span>ma_hoc_sinh : int NN</div>
+    <div class="r"><span class="v fk">FK</span>ma_loai_phi : int NN</div>
+    <div class="r"><span class="v">+</span>thang : int NN</div>
+    <div class="r"><span class="v">+</span>nam : int NN</div>
+    <div class="r"><span class="v">+</span>so_tien : decimal(12,2) NN</div>
+    <div class="r"><span class="v">+</span>han_thanh_toan : date NN</div>
+    <div class="r"><span class="v">+</span>trang_thai : trang_thai_khoan_phi</div>
+    <div class="r"><span class="v">+</span>ghi_chu : text</div>
+    <div class="r"><span class="v">+</span>ngay_tao : timestamp</div>
+    <div class="r"><span class="v">+</span>ngay_cap_nhat : timestamp</div>
+  </div>
+  <div class="cls-sec">
+    <div class="r m">+ daDong()</div>
+    <div class="r m">+ daQuaHan()</div>
+    <div class="r m">+ laySoTienConLai()</div>
+  </div>
+</div>
+
+<div class="cls c-indigo" id="NotifSettings" style="left:900px;top:60px">
+  <div class="cls-head">🔔 cai_dat_thong_bao</div>
+  <div class="cls-sec">
+    <div class="r"><span class="v pk">PK</span>id : int</div>
+    <div class="r"><span class="v fk">FK</span>ma_nguoi_dung : int NN</div>
+    <div class="r"><span class="v">+</span>nhac_hoc_phi : boolean</div>
+    <div class="r"><span class="v">+</span>xac_nhan_thanh_toan : boolean</div>
+    <div class="r"><span class="v">+</span>thong_bao_truong : boolean</div>
+    <div class="r"><span class="v">+</span>phuong_thuc : phuong_thuc_nhan_thong_bao</div>
+    <div class="r"><span class="v">+</span>ngay_cap_nhat : timestamp</div>
+  </div>
+  <div class="cls-sec">
+    <div class="r m">+ kiemTraBatTat()</div>
+    <div class="r m">+ capNhat()</div>
+  </div>
+</div>
+
+<!-- ROW 3: Payment (col2), Attendance (col3), Notification (col4) -->
+<div class="cls c-teal" id="Payment" style="left:340px;top:60px">
+  <div class="cls-head">💳 thanh_toan</div>
+  <div class="cls-sec">
+    <div class="r"><span class="v pk">PK</span>id : int</div>
+    <div class="r"><span class="v">+</span>ma_giao_dich : varchar(50)</div>
+    <div class="r"><span class="v fk">FK</span>ma_khoan_phi_hs : int NN</div>
+    <div class="r"><span class="v fk">FK</span>ma_phu_huynh : int NN</div>
+    <div class="r"><span class="v">+</span>so_tien : decimal(12,2) NN</div>
+    <div class="r"><span class="v">+</span>phuong_thuc : phuong_thuc_thanh_toan</div>
+    <div class="r"><span class="v">+</span>ngay_thanh_toan : timestamp</div>
+    <div class="r"><span class="v">+</span>so_tham_chieu : varchar(100)</div>
+    <div class="r"><span class="v">+</span>ghi_chu : text</div>
+    <div class="r"><span class="v">+</span>trang_thai : trang_thai_thanh_toan</div>
+    <div class="r"><span class="v fk">FK</span>xac_nhan_boi : int</div>
+    <div class="r"><span class="v">+</span>ngay_xac_nhan : timestamp</div>
+    <div class="r"><span class="v">+</span>ngay_tao : timestamp</div>
+    <div class="r"><span class="v">+</span>ngay_cap_nhat : timestamp</div>
+  </div>
+  <div class="cls-sec">
+    <div class="r m">+ xacNhan()</div>
+    <div class="r m">+ tuChoi()</div>
+    <div class="r m">+ layBienLai()</div>
+  </div>
+</div>
+
+<div class="cls c-cyan" id="Attendance" style="left:620px;top:60px">
+  <div class="cls-head">📅 diem_danh</div>
+  <div class="cls-sec">
+    <div class="r"><span class="v pk">PK</span>id : int</div>
+    <div class="r"><span class="v fk">FK</span>ma_hoc_sinh : int NN</div>
+    <div class="r"><span class="v">+</span>ngay_diem_danh : date NN</div>
+    <div class="r"><span class="v">+</span>trang_thai : trang_thai_diem_danh</div>
+    <div class="r"><span class="v">+</span>ghi_chu : text</div>
+    <div class="r"><span class="v fk">FK</span>ghi_boi : int</div>
+    <div class="r"><span class="v">+</span>ngay_tao : timestamp</div>
+    <div class="r"><span class="v">+</span>ngay_cap_nhat : timestamp</div>
+  </div>
+  <div class="cls-sec">
+    <div class="r m">+ danhDauCoMat()</div>
+    <div class="r m">+ danhDauVang()</div>
+    <div class="r m">+ layTiLeThang()</div>
+  </div>
+</div>
+
+<div class="cls c-pink" id="Notification" style="left:900px;top:60px">
+  <div class="cls-head">📢 thong_bao</div>
+  <div class="cls-sec">
+    <div class="r"><span class="v pk">PK</span>id : int</div>
+    <div class="r"><span class="v fk">FK</span>ma_nguoi_nhan : int NN</div>
+    <div class="r"><span class="v fk">FK</span>ma_nguoi_gui : int</div>
+    <div class="r"><span class="v">+</span>tieu_de : varchar(255) NN</div>
+    <div class="r"><span class="v">+</span>noi_dung : text NN</div>
+    <div class="r"><span class="v">+</span>loai_thong_bao : loai_thong_bao</div>
+    <div class="r"><span class="v">+</span>da_doc : boolean</div>
+    <div class="r"><span class="v">+</span>ngay_doc : timestamp</div>
+    <div class="r"><span class="v">+</span>ngay_tao : timestamp</div>
+  </div>
+  <div class="cls-sec">
+    <div class="r m">+ danhDauDaDoc()</div>
+    <div class="r m">+ gui()</div>
+  </div>
+</div>
+
+
+
+
+</div><!-- end canvas -->
+
+<div class="legend">
+  <div style="color:#fff;font-weight:700;margin-bottom:8px;font-size:12px;">Quan hệ</div>
+  <div class="lr"><div class="ll" style="background:#38bdf8"></div><span>Trường → (1:N)</span></div>
+  <div class="lr"><div class="ll" style="background:#4ade80"></div><span>Lớp → Học sinh (1:N)</span></div>
+  <div class="lr"><div class="ll" style="background:#a78bfa"></div><span>Người dùng → Học sinh (phụ huynh)</span></div>
+  <div class="lr"><div class="ll" style="background:#fbbf24"></div><span>Loại phí → Khoản phí HS</span></div>
+  <div class="lr"><div class="ll" style="background:#f87171"></div><span>Khoản phí → Thanh toán</span></div>
+  <div class="lr"><div class="ll" style="background:#2dd4bf"></div><span>Học sinh → Điểm danh</span></div>
+  <div class="lr"><div class="ll" style="background:#f472b6"></div><span>Người dùng → Thông báo</span></div>
+  <div style="margin-top:8px;color:#475569;font-size:10px;">PK = Khóa chính &nbsp;|&nbsp; FK = Khóa ngoại</div>
+</div>
+
+<script>
+const svg = document.getElementById('ar');
+
+function getBox(id) {
+  const el = document.getElementById(id);
+  if (!el) return null;
+  return {
+    x: parseInt(el.style.left),
+    y: parseInt(el.style.top),
+    w: el.offsetWidth || 200,
+    h: el.offsetHeight || 200,
+  };
+}
+
+function midRight(b)  { return [b.x + b.w, b.y + b.h / 2]; }
+function midLeft(b)   { return [b.x,        b.y + b.h / 2]; }
+function midBottom(b) { return [b.x + b.w / 2, b.y + b.h]; }
+function midTop(b)    { return [b.x + b.w / 2, b.y]; }
+
+function line(x1,y1,x2,y2, color, marker, dash='') {
+  const l = document.createElementNS('http://www.w3.org/2000/svg','line');
+  l.setAttribute('x1',x1); l.setAttribute('y1',y1);
+  l.setAttribute('x2',x2); l.setAttribute('y2',y2);
+  l.setAttribute('stroke',color); l.setAttribute('stroke-width','1.5');
+  l.setAttribute('marker-end',`url(#${marker})`);
+  if (dash) l.setAttribute('stroke-dasharray', dash);
+  svg.appendChild(l);
+}
+
+function path(pts, color, marker, dash='') {
+  const d = pts.map((p,i) => (i===0?'M':'L')+p[0]+' '+p[1]).join(' ');
+  const el = document.createElementNS('http://www.w3.org/2000/svg','path');
+  el.setAttribute('d', d);
+  el.setAttribute('stroke', color); el.setAttribute('stroke-width','1.5');
+  el.setAttribute('fill','none'); el.setAttribute('marker-end',`url(#${marker})`);
+  if (dash) el.setAttribute('stroke-dasharray', dash);
+  svg.appendChild(el);
+}
+
+function exportPNG() {
+  const btn = document.getElementById('exportBtn');
+  btn.disabled = true;
+  btn.textContent = '⏳ Đang xuất...';
+  const canvas = document.getElementById('cv');
+  html2canvas(canvas, {
+    backgroundColor: '#ffffff',
+    scale: 2,
+    useCORS: true,
+    width: canvas.scrollWidth,
+    height: canvas.scrollHeight,
+  }).then(c => {
+    const a = document.createElement('a');
+    a.download = 'class_diagram.png';
+    a.href = c.toDataURL('image/png');
+    a.click();
+    btn.disabled = false;
+    btn.textContent = '📷 Xuất ảnh PNG';
+  });
+}
+
+window.addEventListener('load', () => {
+  const GAP = 60; // khoảng cách giữa các row
+
+  // Row 1: tất cả top=60 (đã set sẵn)
+  const row1Ids = ['School','Class','FeeType','SystemSettings'];
+  const row1Bottom = Math.max(...row1Ids.map(id => {
+    const el = document.getElementById(id);
+    return 60 + el.offsetHeight;
+  }));
+
+  // Row 2: top = row1Bottom + GAP
+  const row2Top = row1Bottom + GAP;
+  ['User','Student','StudentFee','NotifSettings'].forEach(id => {
+    document.getElementById(id).style.top = row2Top + 'px';
+  });
+
+  const row2Ids = ['User','Student','StudentFee','NotifSettings'];
+  const row2Bottom = Math.max(...row2Ids.map(id => {
+    const el = document.getElementById(id);
+    return row2Top + el.offsetHeight;
+  }));
+
+  // Row 3: top = row2Bottom + GAP
+  const row3Top = row2Bottom + GAP;
+  ['Payment','Attendance','Notification'].forEach(id => {
+    document.getElementById(id).style.top = row3Top + 'px';
+  });
+
+  const row3Ids = ['Payment','Attendance','Notification'];
+  const row3Bottom = Math.max(...row3Ids.map(id => {
+    const el = document.getElementById(id);
+    return row3Top + el.offsetHeight;
+  }));
+
+  // Cập nhật canvas height
+  document.getElementById('cv').style.height = (row3Bottom + 80) + 'px';
+
+  const S   = getBox('School');
+  const C   = getBox('Class');
+  const FT  = getBox('FeeType');
+  const SS  = getBox('SystemSettings');
+  const U   = getBox('User');
+  const St  = getBox('Student');
+  const SF  = getBox('StudentFee');
+  const NS  = getBox('NotifSettings');
+  const P   = getBox('Payment');
+  const A   = getBox('Attendance');
+  const N   = getBox('Notification');
+
+  // School → Class (right → left)
+  const [sx1,sy1] = midRight(S); const [cx1,cy1] = midLeft(C);
+  path([[sx1,sy1],[sx1+20,sy1],[sx1+20,cy1],[cx1,cy1]], '#38bdf8','mb');
+
+  // School → FeeType
+  const [sx2,sy2] = midRight(S);
+  path([[sx2,sy2],[sx2+20,sy2],[sx2+20,FT.y+FT.h/2],[FT.x,FT.y+FT.h/2]], '#38bdf8','mb');
+
+  // School → User (bottom → top)
+  const [sb1,sb2] = midBottom(S);
+  path([[sb1,sb2],[sb1,U.y-20],[U.x+U.w/2,U.y-20],[U.x+U.w/2,U.y]], '#38bdf8','mb');
+
+  // School → SystemSettings
+  path([[S.x+S.w/2,S.y+S.h],[S.x+S.w/2,S.y+S.h+20],[SS.x+SS.w/2,S.y+S.h+20],[SS.x+SS.w/2,SS.y]], '#94a3b8','msl','4 2');
+
+  // Class → Student (bottom → top)
+  const [cb,cy] = midBottom(C);
+  path([[cb,cy],[cb,St.y-20],[St.x+St.w/2,St.y-20],[St.x+St.w/2,St.y]], '#4ade80','mg');
+
+  // User → Student (parent_id) right → left
+  const [ur,uy] = midRight(U);
+  path([[ur,uy],[ur+20,uy],[ur+20,St.y+St.h*0.6],[St.x,St.y+St.h*0.6]], '#a78bfa','mpu');
+
+  // User → Class (teacher_id) — dashed
+  path([[U.x+U.w/2,U.y],[U.x+U.w/2,C.y+C.h+20],[C.x+C.w/2,C.y+C.h+20],[C.x+C.w/2,C.y+C.h]], '#4ade80','mg','4 2');
+
+  // FeeType → StudentFee (bottom → top)
+  const [fb,fy] = midBottom(FT);
+  path([[fb,fy],[fb,SF.y-20],[SF.x+SF.w/2,SF.y-20],[SF.x+SF.w/2,SF.y]], '#fbbf24','my');
+
+  // Student → StudentFee (right → left)
+  const [str,sty] = midRight(St);
+  path([[str,sty],[str+20,sty],[str+20,SF.y+SF.h/2],[SF.x,SF.y+SF.h/2]], '#f87171','mr');
+
+  // StudentFee → Payment (bottom → top)
+  const [sfb,sfy] = midBottom(SF);
+  path([[sfb,sfy],[sfb,P.y-20],[P.x+P.w/2,P.y-20],[P.x+P.w/2,P.y]], '#f87171','mr');
+
+  // User → Payment (parent_id)
+  path([[U.x+U.w/2,U.y+U.h],[U.x+U.w/2,P.y+P.h/2],[P.x,P.y+P.h/2]], '#a78bfa','mpu','4 2');
+
+  // Student → Attendance (right → left)
+  const [stb,stby] = midBottom(St);
+  path([[stb,stby],[stb,A.y-20],[A.x+A.w/2,A.y-20],[A.x+A.w/2,A.y]], '#2dd4bf','mc');
+
+  // User → Notification (recipient)
+  path([[U.x+U.w,U.y+U.h*0.7],[N.x,N.y+N.h/2]], '#f472b6','mp');
+
+  // User → NotifSettings
+  const [ur2,uy2] = midRight(U);
+  path([[ur2,uy2+30],[NS.x,NS.y+NS.h/2]], '#94a3b8','msl','4 2');
+});
+</script>
+</body>
+</html>
